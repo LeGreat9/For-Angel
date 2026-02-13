@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Angel ❤️ My Valentine</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            text-align: center;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .section {
+            padding: 60px 20px;
+        }
+
+        h1 {
+            font-size: 38px;
+        }
+
+        h2 {
+            margin-top: 40px;
+        }
+
+        p {
+            max-width: 600px;
+            margin: auto;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 15px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 30px;
+            background-color: white;
+            color: #ff4e50;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #ffe6ea;
+        }
+
+        .hidden {
+            display: none;
+            margin-top: 30px;
+            font-size: 20px;
+        }
+
+        .gallery img {
+            width: 200px;
+            margin: 10px;
+            border-radius: 20px;
+        }
+
+        .heart {
+            position: fixed;
+            top: -10px;
+            color: white;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Floating Hearts -->
+<script>
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+<div class="section">
+    <h1>Happy Valentine’s Angel ❤️</h1>
+    <p>
+      <div class="poem-container" style="padding: 20px; line-height: 1.6; text-align: center; color: white; font-style: italic;">
+    <h3>For Certain,</h3>
+    <p>
+        Angel,<br>
+        I wasn’t even looking for forever,<br>
+        was just vibing, moving light,<br>
+        keeping my heart on airplane mode.<br><br>
+
+        Then you walked in —<br>
+        and suddenly everything was landing.<br><br>
+
+        I didn’t plan on feeling this deep,<br>
+        didn’t mean to memorize your laugh,<br>
+        or crave your voice<br>
+        like it’s the only song that makes sense at 2AM.<br><br>
+
+        But now?<br>
+        I want you.<br>
+        <b>For certain.</b><br><br>
+
+        Not the halfway kind of love,<br>
+        not the “let’s see where this goes” type.<br>
+        I’m talking ten toes down,<br>
+        hands intertwined,<br>
+        choosing you in every timeline.<br><br>
+
+        You’re the calm in my chaos,<br>
+        the soft in my edge,<br>
+        the only name my heart repeats<br>
+        when the room gets quiet.<br><br>
+
+        And if love is a risk,<br>
+        then I’m all in —<br>
+        no hesitation, no doubts,<br>
+        no maybe.<br><br>
+
+        Angel,<br>
+        this Valentine’s<br>
+        and every one after,<br>
+        I’m yours.<br><br>
+
+        For certain. ❤️
+    </p>
+</div>
+
+    </p>
+
+    <button onclick="playSong()">Play Our Song 🎵</button>
+</div>
+<div class="section gallery">
+    <h2>Our Beautiful Memories 📸</h2>
+    <div class="photo-gallery">
+    <img src="IMG-20260213-WA0003.jpg" alt="Memory 1" class="gallery-img">
+    <img src="IMG-20260213-WA0005.jpg" alt="Memory 2" class="gallery-img">
+    <img src="IMG-20260213-WA0011.jpg" alt="Memory 3" class="gallery-img">
+    <img src="IMG-20260213-WA0013.jpg" alt="Memory 4" class="gallery-img">
+    <img src="IMG-20260213-WA0016.jpg" alt="Memory 5" class="gallery-img">
+
+<div class="section">
+    <h2>Countdown to Forever ⏳</h2>
+    <p id="countdown"></p>
+</div>
+
+<div class="section">
+    <button onclick="showMessage()">Will You Be My Valentine Forever? 💍</button>
+    <div id="message" class="hidden">
+        I knew you would say yes 😌❤️  
+        You’re stuck with me forever, Wifey.
+    </div>
+</div><audio id="mySong" src="music.mp3"></audio>
+
+
+<script>
+function showMessage() {
+    document.getElementById("message").style.display = "block";
+}
+
+function playSong() {
+    var audio = document.getElementById("mySong");
+    audio.play();
+}
+// Countdown
+var countDownDate = new Date("Feb 14, 2026 00:00:00").getTime();
+
+var x = setInterval(function() {
+    var now = new Date().getTime();
+    var distance = countDownDate - now;
+
+    var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+    document.getElementById("countdown").innerHTML =
+        days + " Days " + hours + " Hours Until Valentine’s ❤️";
+
+    if (distance < 0) {
+        clearInterval(x);
+        document.getElementById("countdown").innerHTML = "It’s Valentine’s Day ❤️";
+    }
+}, 1000);
+</script>
+
+</body>
+</html>
